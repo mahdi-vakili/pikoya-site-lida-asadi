@@ -102,7 +102,6 @@ for (const a of articles) {
       ${a.sections.map(([title,...paragraphs])=>`<h2>${title}</h2>
         ${paragraphs.map(p=>`<p>${p}</p>`).join('\n')}`).join('\n')}
       <aside>برای مطالعهٔ بیشتر <a href="${a.source[1]}">${a.source[0]}</a>
-        <p>این نوشته برای آگاهی عمومی است و جای ارزیابی تخصصی را نمی‌گیرد.</p>
       </aside>
     </article>
     <section class="related"><h2>بیشتر بخوانید</h2>
