@@ -38,7 +38,9 @@ with sync_playwright() as p:
         assert page.locator('footer a[href="https://nobat.ir/20534"]').count()
         assert page.locator('footer a[href="tel:+989902044824"]').count()
         assert not any(number in response.text() for number in ('98912','۰۹۱۲','حضوری در میدان'))
-        assert page.locator('.directory a').count() >= 10
+        assert page.locator('.directory a').count() == 5
+        assert page.locator('nav a[href$="#about"]').inner_text() == 'دربارهٔ من'
+        assert 'ایشان' not in response.text()
         for href in page.locator('a[href*=".html"]').evaluate_all('(links)=>links.map(a=>a.pathname)'):
             assert (Path('site') / href.lstrip('/')).is_file()
         assert page.evaluate("""() => [...document.links].every(a=>a.origin!==location.origin ||
@@ -76,6 +78,9 @@ with sync_playwright() as p:
             for link in page.locator('.cards a').all():
                 assert (Path('site') / link.get_attribute('href')).is_file()
             page.set_viewport_size({'width':390,'height':844})
+            page.locator('footer summary').click()
+            assert page.locator('footer details p').is_visible()
+            page.locator('footer summary').click()
             page.locator('#toggle').click()
             page.locator('nav a[href="#faq"]').click()
             assert not page.locator('nav').is_visible()

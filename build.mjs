@@ -57,7 +57,7 @@ function page(title, description, content, file='', image='portrait.jpg') {
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="mark.svg" width="46" height="46" alt="">${doctor}</a>
       <nav id="menu" aria-label="فهرست اصلی">
-        <a href="${prefix}#services">خدمات</a><a href="${prefix}#about">دربارهٔ دکتر</a>
+        <a href="${prefix}#services">خدمات</a><a href="${prefix}#about">دربارهٔ من</a>
         <a href="${prefix}#articles">مقاله‌ها</a><a href="${prefix}#faq">پرسش‌های رایج</a>
       </nav>
       <a class="action" href="${nobat}">${icon('calendar')} رزرو نوبت</a>
@@ -65,7 +65,7 @@ function page(title, description, content, file='', image='portrait.jpg') {
     </div>
   </header>
   ${content}
-  ${footer({doctor,phone,map,instagram,nobat,icon})}
+  ${footer({phone,map,instagram,nobat,icon})}
 </body>
 </html>`
 }

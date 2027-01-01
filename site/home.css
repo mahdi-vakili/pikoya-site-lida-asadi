@@ -48,15 +48,8 @@
   .service h3 { font-size:19px }
   .service .link { font-size:14px;gap:6px }
   .service p { font-size:15px }
-  .directory .shortcuts { display:none }
-  .directory { grid-template-columns:1fr }
-  .directory>div:nth-child(2) { display:grid;grid-template-columns:1fr 1fr;gap:12px }
-  .directory h3 { grid-column:1/-1 }
-  .directory .address { border-top:1px solid #ffffff35;padding-top:22px }
-  .end { justify-content:center;text-align:center }
 }
 @media(max-width:365px) {
   .service { grid-template-columns:1fr }
   .service>svg { grid-area:auto }
-  .directory>div:nth-child(2) { grid-template-columns:1fr }
 }
