@@ -1,15 +1,9 @@
-const services = [
-  ['مشاورهٔ فردی', 'وقتی نگرانی، افت خلق، وسواس یا ترس روی خواب، کار یا روابط شما اثر می‌گذارد.', 'بیشتر دربارهٔ اضطراب', 'when-to-seek-help'],
-  ['زوج‌درمانی', 'برای زوج‌هایی که بارها به یک اختلاف برمی‌گردند یا دربارهٔ صمیمیت و رابطهٔ جنسی دغدغه دارند.', 'دربارهٔ قهر و گفت‌وگو', 'pause-or-silence'],
-  ['مشاورهٔ پیش از ازدواج', 'بررسی تفاوت‌ها در تصمیم‌های مشترک، از مسائل مالی تا نقش خانواده‌ها و فرزندآوری.', 'پنج موضوع برای گفت‌وگو', 'before-marriage'],
-  ['هیپنوتراپی', 'اگر به هیپنوتراپی فکر می‌کنید، در جلسهٔ ارزیابی دربارهٔ هدف، محدودیت‌ها و تناسب این روش با شرایطتان بپرسید.', 'هماهنگی جلسه', '#contact']
-]
+import { serviceList } from './services.mjs'
 const questions = [
   ['برای جلسهٔ اول از کجا شروع کنم؟', 'می‌توانید از آخرین باری شروع کنید که مسئله برایتان پررنگ شد. توضیح دهید چه اتفاقی افتاد و دوست دارید چه چیزی تغییر کند. لازم نیست از قبل نامی برای مشکلتان پیدا کنید.'],
   ['چطور برای مشاورهٔ آنلاین وقت بگیرم؟', 'با شمارهٔ <a dir="ltr" href="tel:+989902044824">۰۹۹۰ ۲۰۴ ۴۸۲۴</a> تماس بگیرید و بگویید جلسهٔ آنلاین می‌خواهید. پیش از جلسه، زمان و روش برقراری ارتباط را هماهنگ کنید.'],
   ['برای مشاورهٔ پیش از ازدواج هر دو نفر باید حاضر باشیم؟', 'برای مشخص شدن شکل جلسهٔ اول، هنگام رزرو بگویید که امکان حضور هر دو نفر را دارید یا می‌خواهید ابتدا به‌تنهایی مشورت کنید.'],
   ['مدت و هزینهٔ جلسه چقدر است؟', 'هنگام تماس، نوع جلسه را مشخص کنید و مدت و هزینهٔ همان جلسه را بپرسید. بهتر است شرایط تغییر یا لغو نوبت را هم پیش از رزرو بررسی کنید.'],
-  ['بعد از گرفتن نوبت اینترنتی چه کار کنم؟', 'طبق راهنمای نوبت دات آی‌آر، بعد از ثبت نوبت با شمارهٔ <a href="tel:+989123785569" dir="ltr">۰۹۱۲ ۳۷۸ ۵۵۶۹</a> تماس بگیرید و زمان مراجعه را تأیید کنید.']
 ]
 
 export function home(cards, icon) {
@@ -19,31 +13,23 @@ export function home(cards, icon) {
       <div class="intro">
         <p class="eyebrow">روان‌شناس، زوج‌درمانگر و مدرس دانشگاه</p>
         <h1>دکتر لیدا اسعدی طهرانی</h1>
-        <p class="lead">گاهی حرف زدن دربارهٔ آنچه در ذهن یا رابطه‌تان می‌گذرد سخت است. می‌توانید از همان چیزی شروع کنید که این روزها بیشتر از همه درگیرتان کرده.</p>
+        <p class="lead">مشاورهٔ فردی برای اضطراب و افسردگی، زوج‌درمانی و مشاورهٔ پیش از ازدواج.</p>
         <div class="actions">
           <a class="action" href="#contact">${icon('calendar')} گرفتن نوبت مشاوره</a>
           <a class="link" href="#services">آشنایی با خدمات ${icon('down')}</a>
         </div>
-        <p class="where">${icon('pin')} حضوری در تهران، میدان هروی <span>و آنلاین</span></p>
-      </div>
-      <div class="portrait">
-        <img src="assets/lida-asadi.jpg" width="640" height="800" fetchpriority="high" alt="دکتر لیدا اسعدی طهرانی">
+        <p class="where">${icon('pin')} حضوری در تهران <span>و آنلاین</span></p>
       </div>
     </div>
   </section>
   <section class="wrap block" id="services">
     <h2>خدمات مشاوره</h2>
-    <div class="services">${services.map(([title,desc,label,slug],i)=>`
-      <div class="service">
-        <div class="object shape-${i}"></div>
-        <h3>${title}</h3><p>${desc}</p>
-        <a class="link" href="${slug.startsWith('#')?slug:slug+'.html'}">${label} ${icon('arrow')}</a>
-      </div>`).join('')}
+    <div class="services">${serviceList(icon)}
     </div>
   </section>
   <section id="about">
     <div class="wrap block bio">
-      <img loading="lazy" alt="" src="assets/dialogue.webp" width="1122" height="1402">
+      <img loading="lazy" alt="" src="assets/lida-asadi.jpg" width="640" height="800">
       <div>
         <p class="eyebrow">دربارهٔ دکتر</p>
         <h2>دکتر لیدا اسعدی طهرانی</h2>
@@ -58,7 +44,7 @@ export function home(cards, icon) {
     ${cards}
   </section>
   <section class="wrap block faq" id="faq">
-    <h2>پرسش‌های رایج</h2>
+    <div><h2>پرسش‌های رایج</h2><p>برای پرسش دربارهٔ زمان و هزینهٔ جلسات، با مطب تماس بگیرید.</p><a class="link" href="tel:+989902044824" dir="ltr">۰۹۹۰ ۲۰۴ ۴۸۲۴</a></div>
     <div>${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </section>
 </main>`

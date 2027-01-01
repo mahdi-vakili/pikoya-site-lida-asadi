@@ -27,7 +27,8 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
-    for path in ['','pause-or-silence.html','before-marriage.html','when-to-seek-help.html','home.html']:
+    for path in ['','pause-or-silence.html','before-marriage.html','when-to-seek-help.html','home.html',
+                 'couples.html','premarital.html','individual.html','hypnotherapy.html']:
         response = page.goto(urljoin(base, path), wait_until='load')
         assert response.ok
         assert response.body() == (Path('site') / (path or 'index.html')).read_bytes(), path
@@ -36,7 +37,10 @@ with sync_playwright() as p:
         assert 'پیش‌نمایش' not in page.locator('body').inner_text()
         assert page.locator('footer a[href="https://nobat.ir/20534"]').count()
         assert page.locator('footer a[href="tel:+989902044824"]').count()
-        assert page.locator('footer a[href="tel:+989123785569"]').count()
+        assert not any(number in response.text() for number in ('98912','۰۹۱۲','حضوری در میدان'))
+        assert page.locator('.directory a').count() >= 10
+        for href in page.locator('a[href*=".html"]').evaluate_all('(links)=>links.map(a=>a.pathname)'):
+            assert (Path('site') / href.lstrip('/')).is_file()
         assert page.evaluate("""() => [...document.links].every(a=>a.origin!==location.origin ||
             a.pathname!==location.pathname || !a.hash || document.getElementById(a.hash.slice(1)))""")
         page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
@@ -60,7 +64,7 @@ with sync_playwright() as p:
             assert not page.locator('nav').is_visible()
             page.locator('summary').first.click()
             assert page.locator('details[open] p').first.is_visible()
-        elif path != 'home.html':
+        elif page.locator('article').count():
             assert page.locator('aside a[href^="https://"]').count() == 1
         print('PASS', path or '/', flush=True)
     assert not errors, errors

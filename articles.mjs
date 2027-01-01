@@ -1,6 +1,6 @@
 export const articles = [
   {
-    slug: 'pause-or-silence', topic: 'ارتباط زوج‌ها', art: 'dialogue.webp',
+    slug: 'pause-or-silence', topic: 'ارتباط زوج‌ها', art: 'pause.jpg',
     title: 'فرق مکث و قهر در رابطه چیست؟',
     intro: 'یکی می‌گوید «الان نمی‌توانم حرف بزنم» و از اتاق بیرون می‌رود. دیگری با یک سؤال تنها می‌ماند. قرار است این گفت‌وگو کِی ادامه پیدا کند؟',
     sections: [
@@ -19,7 +19,7 @@ export const articles = [
     source: ['مؤسسهٔ گاتمن، کناره‌گیری در گفت‌وگو', 'https://www.gottman.com/blog/the-four-horsemen-stonewalling/']
   },
   {
-    slug: 'before-marriage', topic: 'پیش از ازدواج', art: 'sculptures.webp',
+    slug: 'before-marriage', topic: 'پیش از ازدواج', art: 'marriage.jpg',
     title: '۵ گفت‌وگو قبل از ازدواج',
     intro: 'هر دو می‌گویید «خانواده برایم مهم است». برای یکی یعنی ناهار جمعه کنار پدر و مادر و برای دیگری یعنی داشتن آخر هفته‌ای دونفره. چطور بفهمیم پشت کلمه‌های مشترک، چه انتظارهایی داریم؟',
     sections: [
@@ -39,7 +39,7 @@ export const articles = [
     source: ['مؤسسهٔ گاتمن، گفت‌وگوهای پیش از ازدواج', 'https://www.gottman.com/blog/the-5-most-important-talks-to-have-before-marriage/']
   },
   {
-    slug: 'when-to-seek-help', topic: 'سلامت فردی', art: 'lake.webp',
+    slug: 'when-to-seek-help', topic: 'سلامت فردی', art: 'anxiety.jpg',
     title: 'چه وقت برای اضطراب کمک بگیریم؟',
     intro: 'شبِ قبل از یک ارائهٔ مهم، چند بار اسلایدها را مرور می‌کنید. اما اگر ارائه تمام شده و هنوز شب‌ها تا دیر وقت درگیر مرور تک‌تک جمله‌ها هستید، چه چیزی را باید جدی بگیرید؟',
     sections: [

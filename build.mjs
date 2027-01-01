@@ -1,3 +1,5 @@
+import { services, detail } from './services.mjs'
+import { footer } from './footer.mjs'
 import { writeFileSync } from 'node:fs'
 import { articles } from './articles.mjs'
 import { home } from './home.mjs'
@@ -17,27 +19,10 @@ const icons = {
 }
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`
 const save = (file, body) => writeFileSync(new URL('site/'+file, import.meta.url), body+'\n')
-const footer = `<footer id="contact">
-  <div class="wrap book">
-    <div>
-      <h2>گرفتن نوبت مشاوره</h2>
-      <p>برای هماهنگی جلسهٔ حضوری یا آنلاین تماس بگیرید.</p>
-      <div class="actions">${phone}<a class="action" href="${nobat}">${icon('calendar')} نوبت اینترنتی</a></div>
-      <p>بعد از ثبت نوبت اینترنتی، برای تأیید با <a href="tel:+989123785569" dir="ltr">۰۹۱۲ ۳۷۸ ۵۵۶۹</a> تماس بگیرید.</p>
-    </div>
-    <div>
-      <h3>مرکز مشاورهٔ یارا</h3>
-      <p>تهران، پاسداران، میدان هروی، خیابان وفامنش، مکران شمالی، پلاک ۱۱، ساختمان نگین، طبقهٔ دوم، واحد ۷</p>
-      <p>مراجعهٔ حضوری در روزهای دوشنبه و پنجشنبه با هماهنگی قبلی</p>
-      <a class="link" href="${map}">${icon('pin')} مشاهده روی نقشه</a>
-    </div>
-  </div>
-  <div class="wrap end"><a href="${instagram}" dir="ltr">@dr.asaadi_psychologist</a><span>© ${doctor} · طراحی با <a href="https://pikoya.ir/">پیکویا</a></span></div>
-</footer>`
-
 function page(title, description, content, file='', image='lida-asadi.jpg') {
   const prefix = file ? 'index.html' : ''
-  const schema = file ? {
+  const isArticle = articles.some(a=>a.slug+'.html'===file)
+  const schema = file && !isArticle ? {'@type':'Service',name:title,description} : isArticle ? {
     '@type':'Article', headline:title, mainEntityOfPage:base+file, image:base+'assets/'+image
   } : {
     '@type':'Person', name:doctor, jobTitle:'روان‌شناس و زوج‌درمانگر',
@@ -52,7 +37,7 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${base+file}">
-  <meta property="og:type" content="${file?'article':'website'}">
+  <meta property="og:type" content="${isArticle?'article':'website'}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${base+file}">
@@ -61,11 +46,12 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
   <link rel="preload" href="assets/AQNormalSans-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="clinic.css">
   <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="pages.css">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',url:base+file,...schema})}</script>
   <script defer src="menu.js"></script>
   <script defer src="widget.js?v=3"></script>
 </head>
-<body data-id="lida-asadi" data-name="${doctor}">
+<body id="top" data-id="lida-asadi" data-name="${doctor}">
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="mark.svg" width="46" height="46" alt="">${doctor}</a>
@@ -78,7 +64,7 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
     </div>
   </header>
   ${content}
-  ${footer}
+  ${footer({doctor,phone,map,instagram,nobat,icon})}
 </body>
 </html>`
 }
@@ -91,7 +77,7 @@ const cards = `<div class="cards">${articles.map(a=>`
     <span class="link">خواندن مقاله ${icon('arrow')}</span>
   </a>`).join('')}</div>`
 const index = page(doctor+' | روان‌شناس و زوج‌درمانگر در تهران',
-  'مشاورهٔ فردی، زوج‌درمانی و مشاورهٔ پیش از ازدواج با دکتر لیدا اسعدی طهرانی. نوبت حضوری در میدان هروی تهران یا مشاورهٔ آنلاین.',home(cards,icon))
+  'مشاورهٔ فردی، زوج‌درمانی و مشاورهٔ پیش از ازدواج با دکتر لیدا اسعدی طهرانی. نوبت حضوری در تهران یا مشاورهٔ آنلاین.',home(cards,icon))
 save('index.html',index)
 save('home.html',index)
 for (const a of articles) {
@@ -99,19 +85,26 @@ for (const a of articles) {
     <article>
       <a class="link" href="index.html#articles">مقاله‌ها / ${a.topic}</a>
       <h1>${a.title}</h1>
-      <p class="lead">${a.intro}</p>
+
       <img class="article-art" src="assets/${a.art}" alt="">
+      <p class="lead">${a.intro}</p>
       ${a.sections.map(([title,...paragraphs])=>`<h2>${title}</h2>
         ${paragraphs.map(p=>`<p>${p}</p>`).join('\n')}`).join('\n')}
       <aside>برای مطالعهٔ بیشتر <a href="${a.source[1]}">${a.source[0]}</a>
         <p>این نوشته برای آگاهی عمومی است و جای ارزیابی تخصصی را نمی‌گیرد.</p>
       </aside>
     </article>
-    <a class="link" href="index.html#articles">بازگشت به مقاله‌ها ${icon('arrow')}</a>
+    <section class="related"><h2>بیشتر بخوانید</h2>
+      ${articles.filter(other=>other!==a).map(other=>`<a href="${other.slug}.html"><img src="assets/${other.art}" alt="">${other.title} ${icon('arrow')}</a>`).join('')}
+    </section>
   </main>`
   save(a.slug+'.html',page(a.title+' | '+doctor,a.intro,body,a.slug+'.html',a.art))
 }
-save('robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml')
+for (const service of services) {
+  const [slug,title,summary,,,,index] = service
+  save(slug+'.html',page(title+' | '+doctor,summary,detail(service, articles),slug+'.html',articles[index]?.art || 'studio.jpg'))
+}
+save('robots.txt' , 'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml')
 save('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['',...articles.map(a=>a.slug+'.html')].map(path=>'  <url><loc>'+base+path+'</loc></url>').join('\n')}
+${['',...articles.map(a=>a.slug+'.html'),...services.map(s=>s[0]+'.html')].map(path=>'  <url><loc>'+base+path+'</loc></url>').join('\n')}
 </urlset>`)
