@@ -1,14 +1,11 @@
 @media(max-width:1020px) {
   .wrap { width:91% }
-  .services { grid-template-columns:1fr 1fr }
-  .hero h1 { font-size:5.6vw }
   .bar { min-height:76px }
   .brand { font-size:24px;gap:6px }
   .brand img { width:38px }
   nav { gap:18px;font-size:15px }
   .actions { gap:20px }
-  .bio { gap:6% }
-  .faq { grid-template-columns:28% 1fr }
+  .faq { grid-template-columns:1fr;gap:24px }
 }
 @media(max-width:850px) {
   .bar .action { margin-right:auto }
@@ -30,8 +27,6 @@
   .brand img { width:31px }
   .bar .action { font-size:13px;padding:7px 13px }
   .bar .action svg { display:none }
-  .hero { text-align:center;min-height:0;padding:36px 0 0 }
-  .hero h1 { font-size:clamp(38px,10.6vw,58px) }
   .hero .eyebrow,.hero .actions,.where { justify-content:center }
   .hero .eyebrow { margin:0 0 8px;font-size:14px }
   .hero .eyebrow:before { display:none }
@@ -39,14 +34,8 @@
   .hero .actions { margin:21px 0 14px;gap:14px }
   .action,.link { gap:6px }
   .where { font-size:13px;gap:4px }
-  .bio,.cards,.services { grid-template-columns:1fr;gap:28px }
-  .bio img { width:62%;max-width:245px;margin:auto }
+  .bio,.cards { grid-template-columns:1fr;gap:28px }
   .bio .eyebrow { margin-top:0 }
-  .service { display:grid;grid-template-columns:64px 1fr;gap:6px 10px;border-bottom:1px solid var(--line);padding-bottom:22px }
-  .service p,.service h3 { margin:0 }
-  .service .link { justify-self:start;font-size:14px }
-  .service h3 { font-size:20px }
-  .service:last-child { border:0;padding-bottom:0 }
   .cards,.services { margin-top:24px }
   .cards small { margin:12px 0 0 }
   .cards h3 { margin-bottom:8px;font-size:21px }
@@ -63,7 +52,6 @@
   .bar .action { padding:6px 9px;font-size:12px }
   .bar { gap:1px }
   .brand img { width:26px }
-  .service { grid-template-columns:48px 1fr }
   .where { font-size:12px }
 }
 @media print { header,footer,.reading>.link { display:none } }

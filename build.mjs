@@ -19,11 +19,11 @@ const icons = {
 }
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`
 const save = (file, body) => writeFileSync(new URL('site/'+file, import.meta.url), body+'\n')
-function page(title, description, content, file='', image='lida-asadi.jpg') {
+function page(title, description, content, file='', image='portrait.jpg') {
   const prefix = file ? 'index.html' : ''
   const isArticle = articles.some(a=>a.slug+'.html'===file)
   const schema = file && !isArticle ? {'@type':'Service',name:title,description} : isArticle ? {
-    '@type':'Article', headline:title, mainEntityOfPage:base+file, image:base+'assets/'+image
+    '@type':'Article', dateCreated:'2027-01-01', headline:title, mainEntityOfPage:base+file, image:base+'assets/'+image
   } : {
     '@type':'Person', name:doctor, jobTitle:'روان‌شناس و زوج‌درمانگر',
     telephone:'+989902044824', sameAs:[instagram,nobat], image:base+'assets/'+image
@@ -47,6 +47,7 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
   <link rel="stylesheet" href="clinic.css">
   <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="home.css">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',url:base+file,...schema})}</script>
   <script defer src="menu.js"></script>
   <script defer src="widget.js?v=3"></script>
@@ -59,7 +60,7 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
         <a href="${prefix}#services">خدمات</a><a href="${prefix}#about">دربارهٔ دکتر</a>
         <a href="${prefix}#articles">مقاله‌ها</a><a href="${prefix}#faq">پرسش‌های رایج</a>
       </nav>
-      <a class="action" href="#contact">${icon('calendar')} رزرو نوبت</a>
+      <a class="action" href="${nobat}">${icon('calendar')} رزرو نوبت</a>
       <button type="button" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="فهرست">${icon('menu')}</button>
     </div>
   </header>
@@ -69,15 +70,23 @@ function page(title, description, content, file='', image='lida-asadi.jpg') {
 </html>`
 }
 
+function articleMeta(article) {
+  const text = [article.intro, ...article.sections.flat()].join(' ')
+  const minutes = Math.ceil(text.split(/\s+/).length / 180).toLocaleString('fa-IR')
+  return `<small class="meta">نگارش <time datetime="2027-01-01">۱۱ دی ۱۴۰۵</time> · ${minutes} دقیقه مطالعه</small>`
+}
+
 const cards = `<div class="cards">${articles.map(a=>`
   <a href="${a.slug}.html">
     <img alt="" loading="lazy" src="assets/${a.art}">
     <small>${a.topic}</small>
     <h3>${a.title}</h3>
+    <p>${a.summary}</p>
+    ${articleMeta(a)}
     <span class="link">خواندن مقاله ${icon('arrow')}</span>
   </a>`).join('')}</div>`
 const index = page(doctor+' | روان‌شناس و زوج‌درمانگر در تهران',
-  'مشاورهٔ فردی، زوج‌درمانی و مشاورهٔ پیش از ازدواج با دکتر لیدا اسعدی طهرانی. نوبت حضوری در تهران یا مشاورهٔ آنلاین.',home(cards,icon))
+  'مشاورهٔ فردی، زوج‌درمانی و مشاورهٔ پیش از ازدواج با دکتر لیدا اسعدی طهرانی. نوبت حضوری در تهران یا مشاورهٔ آنلاین.',home(cards,icon,nobat))
 save('index.html',index)
 save('home.html',index)
 for (const a of articles) {
@@ -85,6 +94,8 @@ for (const a of articles) {
     <article>
       <a class="link" href="index.html#articles">مقاله‌ها / ${a.topic}</a>
       <h1>${a.title}</h1>
+      ${articleMeta(a)}
+      <p class="abstract">${a.summary}</p>
 
       <img class="article-art" src="assets/${a.art}" alt="">
       <p class="lead">${a.intro}</p>
@@ -102,7 +113,7 @@ for (const a of articles) {
 }
 for (const service of services) {
   const [slug,title,summary,,,,index] = service
-  save(slug+'.html',page(title+' | '+doctor,summary,detail(service, articles),slug+'.html',articles[index]?.art || 'studio.jpg'))
+  save(slug+'.html',page(title+' | '+doctor,summary,detail(service, articles,nobat),slug+'.html',articles[index]?.art || 'studio.jpg'))
 }
 save('robots.txt' , 'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml')
 save('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

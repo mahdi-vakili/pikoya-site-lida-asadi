@@ -23,7 +23,7 @@ export function footer({doctor,phone,map,instagram,nobat,icon}) {
       <div><h3>خدمات مشاوره</h3>
         ${services.map(([slug,title])=>`<a href="${slug}.html">${title}</a>`).join('\n')}
       </div>
-      <div><h3>دسترسی سریع</h3>
+      <div class="shortcuts"><h3>دسترسی سریع</h3>
         <a href="index.html#about">دربارهٔ دکتر</a>
         <a href="index.html#articles">مقاله‌ها</a>
         <a href="index.html#faq">پرسش‌های رایج</a>

@@ -21,16 +21,30 @@ export const services = [
     'M4 17q5-9 12 0t12 0 12 0M4 25q5-9 12 0t12 0 12 0M4 33q5-9 12 0t12 0 12 0']
 ]
 
+const prompts = {
+  individual: 'نگرانی‌ها حتی بعد از تمام شدن کار رهایتان نمی‌کنند؟',
+  couples: 'بحث از موضوع‌های مختلف شروع می‌شود اما همیشه به سکوت می‌رسد؟',
+  premarital: 'دربارهٔ پول، خانواده و آینده چه انتظاری از هم دارید؟',
+  hypnotherapy: 'می‌خواهید بدانید این روش برای شرایط شما مناسب است؟'
+}
+
+const labels = {
+  individual: 'شروع مشاورهٔ فردی',
+  couples: 'جلسهٔ دونفره',
+  premarital: 'موضوعات جلسه',
+  hypnotherapy: 'ارزیابی اولیه'
+}
+
 export function serviceList(icon) {
-  return services.map(([slug,title,description,,,,,path])=>`
+  return services.map(([slug,title,,,,,,path])=>`
     <a class="service" href="${slug}.html">
       <svg viewBox="0 0 44 44" aria-hidden="true"><path d="${path}"/></svg>
-      <h3>${title}</h3><p>${description}</p>
-      <span class="link">دربارهٔ این جلسه ${icon('arrow')}</span>
+      <h3>${title}</h3><p>${prompts[slug]}</p>
+      <span class="link">${labels[slug]} ${icon('arrow')}</span>
     </a>`).join('')
 }
 
-export function detail(service,articles) {
+export function detail(service,articles,nobat) {
   const [,title,description,intro,topics,prepare,index] = service
   const related = articles[index]
   return `<main class="wrap service-page">
@@ -40,9 +54,18 @@ export function detail(service,articles) {
       <p class="lead">${intro}</p>
       <h2>در جلسه از چه بگوییم؟</h2><p>${topics}</p>
       <h2>پیش از جلسه</h2><p>${prepare}</p>
-      <div class="actions"><a class="action" href="#contact">هماهنگی جلسه</a>
+      <h2>روش کار را چطور انتخاب کنیم؟</h2>
+      <p>${methods[service[0]]}</p>
+      <div class="actions"><a class="action" href="${nobat}">رزرو نوبت</a>
       ${related?`<a href="${related.slug}.html" class="link">${related.title}</a>`:''}</div>
     </div>
     <img src="assets/${related?.art || 'studio.jpg'}" alt="">
   </main>`
+}
+
+const methods = {
+  individual: 'اگر نگرانی مسئلهٔ اصلی شماست، یک موقعیت را با درمانگر مرور کنید. ببینید چه فکری سراغتان آمد و بعد چه کردید. می‌توانید با هم هدف مشخصی انتخاب کنید، مثلاً برگشتن به فعالیتی که مدتی از آن دوری کرده‌اید.',
+  couples: 'یک گفت‌وگوی کوتاه را از نگاه هر دو نفر مرور کنید. کدام جمله باعث شد یکی عقب بکشد یا دیگری بیشتر اصرار کند؟ دربارهٔ راه دیگری برای بیان همان درخواست با درمانگر صحبت کنید.',
+  premarital: 'یک تصمیم واقعی، مثلاً محل زندگی، را مطرح کنید. هر نفر اولویت‌ها و نگرانی‌هایش را توضیح دهد. با کمک مشاور مشخص کنید کدام تفاوت به گفت‌وگوی بیشتری نیاز دارد.',
+  hypnotherapy: 'از درمانگر بخواهید توضیح دهد در جلسه چه اتفاقی می‌افتد، نقش شما چیست و چطور می‌توانید تمرین را متوقف کنید. پیش از شروع، دربارهٔ راه‌های دیگر و ملاک ادامهٔ جلسات هم سؤال کنید.'
 }

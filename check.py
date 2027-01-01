@@ -46,9 +46,26 @@ with sync_playwright() as p:
         page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
         page.evaluate("Promise.all(Array.from(document.images, i=>i.decode()))")
         page.evaluate('document.fonts.ready')
-        for w in [320,375,390,721,851,1024,1440]:
+        assert page.locator('.action:not([href="https://nobat.ir/20534"])').count() == 0
+        if page.locator('article').count():
+            assert page.locator('article .meta time[datetime]').count()
+            assert page.locator('article .abstract').inner_text()
+        for w in [320,375,390,720,721,851,1024,1025,1440]:
             page.set_viewport_size({'width':w,'height':844 if w<600 else 900})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (w,path)
+            if not path:
+                assert page.locator('.headshot img').bounding_box()['y'] < 400
+                assert page.locator('.faq').evaluate("""(el) => {
+                    const [intro, list] = el.children
+                    const a = intro.getBoundingClientRect(), b = list.getBoundingClientRect()
+                    return a.left >= b.right || a.bottom <= b.top
+                }"""), ('FAQ overlap', w)
+                assert page.locator('.faq, .service, .directory, .faq > div').evaluate_all(
+                    '(els)=>els.every(el=>el.scrollWidth<=el.clientWidth+1)'), ('content overflow',w)
+                if w in (390,1025):
+                    for section in ('faq','services','directory','bio'):
+                        page.locator('.'+section).screenshot(path=proof/f'{section}-{w}.jpg')
+                    page.evaluate('window.scrollTo(0,0)')
             if w in (390,1440) and path in ('','pause-or-silence.html'):
                 label = ('live-' if live else '') + ('article-' if path else '') + str(w)
                 page.screenshot(path=proof/(label+'.jpg'), quality=90)
